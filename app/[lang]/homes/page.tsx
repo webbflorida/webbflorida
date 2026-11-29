@@ -4,7 +4,8 @@ import { getLang } from "@/lib/params";
 import { pageMeta } from "@/lib/seo";
 import { UI } from "@/lib/ui";
 import { HOME, HOMES } from "@/lib/content";
-import { getListings, listingSlug, MLS_READY, type Search } from "@/lib/mls";
+import { getListings, listingSlug, MLS_READY, STELLAR_READY, type Search } from "@/lib/mls";
+import { waLink } from "@/lib/site";
 import { FEATURED } from "@/lib/featured";
 import { DEVELOPMENTS } from "@/lib/developments";
 import { DEV_T } from "@/lib/developments-ui";
@@ -44,6 +45,17 @@ export default async function Homes({ params, searchParams }: P) {
       go: { en: "Search", pt: "Buscar", es: "Buscar" }[lang],
       none: { en: "No homes match this search. Try other filters or talk to our team.", pt: "Nenhum imóvel com esses filtros. Tente outros ou fale com o nosso time.", es: "Ninguna propiedad con estos filtros. Pruebe otros o hable con nuestro equipo." }[lang],
     },
+    // Orlando sem MLS ligado: convite para receber a seleção pelo WhatsApp (visitas do Google Ads de Orlando caem aqui).
+    orl: {
+      en: "Looking for more homes in Orlando? Tell us your budget and bedrooms and we will send you a hand-picked list from the MLS on WhatsApp, usually the same day.",
+      pt: "Quer ver mais casas em Orlando? Diga o valor e quantos quartos procura e enviamos pelo WhatsApp uma seleção de imóveis do MLS, normalmente no mesmo dia.",
+      es: "¿Quiere ver más casas en Orlando? Díganos su presupuesto y cuántas habitaciones busca y le enviamos por WhatsApp una selección de propiedades del MLS, normalmente el mismo día.",
+    }[lang],
+    orlMsg: {
+      en: "Hi! I saw the Orlando homes on the website. I'm looking for: ",
+      pt: "Olá! Vi as casas de Orlando no site. Procuro: ",
+      es: "¡Hola! Vi las casas de Orlando en el sitio. Busco: ",
+    }[lang],
     nc: { en: "New construction, ready to move in", pt: "Construção nova, pronta para morar", es: "Construcción nueva, lista para mudarse" }[lang],
     ncNote: {
       en: "Homes sold by the builder. Prices provided by the builder and subject to change.",
@@ -140,7 +152,9 @@ export default async function Homes({ params, searchParams }: P) {
       )}
       <section className="sec">
         <div className="wrap">
-          {MLS_READY && listings.length === 0 ? (
+          {region === "orlando" && !STELLAR_READY ? (
+            <div className="soon"><p>{L.orl}</p><a className="btn btn-dark" href={waLink(L.orlMsg)} target="_blank" rel="noopener">{UI[lang].cta.whatsapp}</a></div>
+          ) : MLS_READY && listings.length === 0 ? (
             <div className="soon"><p>{L.f.none}</p><a className="btn btn-dark" href={`/${lang}/contact/`}>{UI[lang].cta.talk}</a></div>
           ) : listings.length > 0 ? (
             <>
