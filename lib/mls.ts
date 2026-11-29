@@ -25,6 +25,8 @@ const SOURCES = [
 ];
 
 export const MLS_READY = SOURCES.some((s) => s.token && s.dataset);
+// MLS de Orlando (Stellar) ligado? Enquanto não, a busca de Orlando mostra o convite para receber a seleção pelo WhatsApp.
+export const STELLAR_READY = SOURCES.some((s) => s.mls === "stellar" && s.token && s.dataset);
 
 export type Search = { mls?: Listing["mls"]; minPrice?: number; maxPrice?: number; beds?: number };
 
