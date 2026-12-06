@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { track } from "./ClickTracker";
 
 // Envia o pedido para a planilha "Leads Webb" (Google Apps Script), que também manda o e-mail.
 // O endereço do script fica na Vercel: NEXT_PUBLIC_LEAD_URL. Sem ele, o botão fica desligado.
@@ -22,7 +23,7 @@ export default function ContactForm({ lang, t, goals, note }: { lang: string; t:
     try {
       await fetch(LEAD_URL, { method: "POST", mode: "no-cors", body: data });
       setState("sent");
-      (window as any).gtag?.("event", "generate_lead", { method: "contact_form" });
+      track("form");
     } catch {
       setState("error");
     }

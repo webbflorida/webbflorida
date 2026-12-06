@@ -1,7 +1,10 @@
 import { SITE } from "./site";
 
 // Textos legais em inglês (versão oficial). Rascunho aprovado pelo Ramon antes de publicar.
-const co = SITE.legalName, addr = SITE.address;
+const co = SITE.legalName;
+// Campos ainda entre colchetes (licença, endereço) ficam fora do texto até o Ramon confirmar.
+const has = (x: string) => !x.includes("[");
+const addr = has(SITE.address) ? SITE.address : "Orlando, FL";
 
 export const PRIVACY: { h?: string; p?: string; list?: string[] }[] = [
   { p: `${co} ("Webb Florida Realty," "we," "us") operates webbflorida.com. This policy explains what information we collect, how we use it, and the choices you have.` },
@@ -28,7 +31,7 @@ export const PRIVACY: { h?: string; p?: string; list?: string[] }[] = [
 
 export const TERMS: { h?: string; p?: string }[] = [
   { p: "By using webbflorida.com you agree to these terms. If you do not agree, please do not use the website." },
-  { h: "Who we are", p: `Webb Florida Realty is a real estate brokerage licensed in the State of Florida, license ${SITE.license}, located at ${addr}. ${co} owns and operates this website.` },
+  { h: "Who we are", p: `Webb Florida Realty is a real estate brokerage licensed in the State of Florida${has(SITE.license) ? `, license ${SITE.license}` : ""}, located in ${addr}. ${co} owns and operates this website.` },
   { h: "Information on this website", p: "Property information, prices, photos, and availability come from the MLS and other sources believed to be reliable but are not guaranteed and may change without notice. Buyers should verify all information, including square footage, school zones, taxes, and HOA fees, before making a decision. Nothing on this website is legal, tax, or financial advice." },
   { h: "No agency relationship", p: "Using this website or contacting us does not by itself create a brokerage relationship. Any representation will be agreed in writing." },
   { h: "Equal housing opportunity", p: "We are committed to the Fair Housing Act and do not discriminate on the basis of race, color, religion, sex, disability, familial status, national origin, or any other protected class." },
