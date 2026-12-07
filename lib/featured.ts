@@ -25,6 +25,8 @@ export type Featured = {
   photos: { src: string; caption: L; model?: boolean }[];
   // Até 4 destaques curtos mostrados em faixa logo abaixo dos números da casa.
   spotlights?: { title: L; text: L }[];
+  // "contract" = sob contrato, ainda aceitando ofertas de backup (mostra selo no card e na página).
+  status?: "active" | "contract";
   checked: string;
 };
 
@@ -36,6 +38,7 @@ export const FEATURED: Featured[] = [
     city: { en: "Windermere", pt: "Windermere", es: "Windermere" },
     title: { en: "Renovated 4-bedroom home with heated pool", pt: "Casa de 4 quartos reformada, com piscina aquecida", es: "Casa de 4 habitaciones renovada, con piscina climatizada" },
     price: 1153000,
+    status: "contract",
     beds: 4,
     baths: { en: "3 full + half bath", pt: "3 completos + lavabo", es: "3 completos + medio baño" },
     sqft: 2665,
@@ -99,7 +102,7 @@ export const FEATURED: Featured[] = [
       { title: { en: "Furnished", pt: "Mobiliada", es: "Amueblada" }, text: { en: "Sold furnished and decorated", pt: "Vendida mobiliada e decorada", es: "Se vende amueblada y decorada" } },
       { title: { en: "Guest suite", pt: "Suíte de hóspedes", es: "Suite de huéspedes" }, text: { en: "On the ground floor, with its own bath", pt: "No térreo, com banheiro próprio", es: "En la planta baja, con baño propio" } },
     ],
-    checked: "2026-11-19",
+    checked: "2026-12-07",
   },
   {
     slug: "horizon-west-3-quartos",
