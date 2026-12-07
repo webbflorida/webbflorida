@@ -119,6 +119,7 @@ export default async function Homes({ params, searchParams }: P) {
                       : <div className="photo-soon">WEBB</div>}
                   </div>
                   <h3>{money.format(h.price)}</h3>
+                  {h.status === "contract" && <p className="eyebrow" style={{ marginTop: -6 }}>{{ en: "Under contract", pt: "Sob contrato", es: "Bajo contrato" }[lang]}</p>}
                   <p>{h.title[lang]}</p>
                   <p className="muted" style={{ fontSize: 13, marginTop: -8 }}>{h.city[lang]} · {h.sqft.toLocaleString(lang === "en" ? "en-US" : "pt-BR")} sq ft</p>
                 </a>
